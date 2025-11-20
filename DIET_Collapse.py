@@ -304,12 +304,12 @@ for epoch in pbar:
         tsne = TSNE(random_state=seed)
         emb_2d = tsne.fit_transform(emb)
         # Optional: cluster for coloring
-        k = 10  # number of clusters (adjust as needed)
-        labels = KMeans(n_clusters=k, random_state=0).fit_predict(emb)
+        # k = 10  # number of clusters (adjust as needed)
+        # labels = KMeans(n_clusters=k, random_state=0).fit_predict(emb)
 
         plt.figure(figsize=(7, 6))
         scatter = plt.scatter(emb_2d[:, 0], emb_2d[:, 1], c=labels, s=10, cmap='tab10', alpha=0.5)
-        plt.colorbar(scatter, label='Cluster')
+        plt.colorbar(scatter)
         plt.title(f't-SNE of Test Embeddings (Epoch {epoch + 1})')
         plt.tight_layout()
         plt.savefig(f'tsne_epoch_{epoch + 1}.png')
